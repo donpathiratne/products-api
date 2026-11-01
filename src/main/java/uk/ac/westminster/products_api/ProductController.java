@@ -19,27 +19,28 @@ public class ProductController {
     }
      */
 
-    @GetMapping("/products")
+    @GetMapping()
     public List<Product> getAllProducts(){
         return productservice.getAllProducts();
     }
 
-    @GetMapping("/products/{id}")
+    @GetMapping("/{id}")
     public Product getProductById(@PathVariable Long id){
         return productservice.getProductById(id).orElse(null);
     }
 
-    @PostMapping("/products")
-    public Product addProduct(@RequestBody Product product){
+    // Temporary fix: Product is abstract, so we use a concrete subclass.
+    @PostMapping()
+    public Product addProduct(@RequestBody DigitalProduct product){
         return productservice.addProduct(product);
     }
 
-    @DeleteMapping("/products/{id}")
+    @DeleteMapping("/{id}")
     public void  deleteProduct(@PathVariable Long id){
         productservice.deleteProduct(id);
     }
 
-    @GetMapping("/products/search")
+    @GetMapping("/search")
     public List<Product> searchProduct(@RequestParam String name){
         return productservice.findByName(name);
     }
