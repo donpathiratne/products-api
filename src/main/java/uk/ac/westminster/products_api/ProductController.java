@@ -44,4 +44,11 @@ public class ProductController {
     public List<Product> searchProduct(@RequestParam String name){
         return productservice.findByName(name);
     }
+
+    @GetMapping("/summaries")
+    public List<String> getAllSummaries() {
+        return productservice.getAllSummaries();
+    }
+
+
 }

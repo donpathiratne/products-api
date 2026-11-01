@@ -50,9 +50,13 @@ public class ProductService {
     // id, name and prize fields are coming from parent Product class. Both DigitalProduct and
     // PhysicalProduct inherit their getters, allowing to appear properties in JSON response.
 
+    public List<String> getAllSummaries() {
+        List<String> summaries = new ArrayList<>();
 
+        for (Product p : products) {
+            summaries.add(p.getSummary());
+        }
 
-
-
-
+        return summaries;
+    }
 }
